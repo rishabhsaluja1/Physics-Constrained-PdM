@@ -9,6 +9,7 @@ import pickle
 import pandas as pd
 from features.feature_eng import compute_physics_features
 from features.physics_features import compute_physics_violation
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 # PAGE CONFIG 
@@ -23,7 +24,7 @@ st.markdown("""
 
 
 # Load Model
-MODEL_PATH = "models/physics_model.pkl"
+MODEL_PATH = os.path.join(BASE_DIR, "models", "physics_model.pkl")
 
 if not os.path.exists(MODEL_PATH):
     st.error("❌ Model file not found! Run training first.")
